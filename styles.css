@@ -1,0 +1,159 @@
+
+:root{
+  --bg: hsl(30 38% 92%);
+  --card-bg: #ffffff;
+  --accent: hsl(158 36% 37%);
+  --muted: hsl(212 23% 69%);
+  --text-dark: hsl(228 12% 15%);
+  --radius: 16px;
+  --max-width: 600px;
+  --gap: 24px;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  height: 100%;
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#karta_produktu{
+  width: min(92vw, var(--max-width));
+  margin: 48px auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 30px rgba(32,35,40,0.12);
+}
+
+/* Image */
+#zdjecie-produktu{
+  display:block;
+  width:100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Text area */
+#text-area{
+  padding: 24px;
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+}
+
+/* Small header */
+#header{
+  letter-spacing: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Product name */
+#nazwa-produktu{
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: 22px;
+  line-height:1.05;
+  color: hsl(228 12% 15%);
+}
+
+/* Description */
+#opis-produktu{
+  font-size: 14px;
+  line-height: 1.5;
+  color: hsl(227 12% 50%);
+}
+
+/* Price block */
+#cena{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+#cena-produktu{
+  font-family: "Fraunces", serif;
+  font-size: 22px;
+  color: var(--accent);
+  font-weight: 900;
+}
+
+#oryginalna-cena{
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 700;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+/* Add to cart button */
+#dodaj-do-koszyka{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 12px rgba(56, 120, 107, 0.18);
+  transition: background 160ms ease, transform 120ms ease;
+  user-select: none;
+}
+
+#dodaj-do-koszyka:hover{ transform: translateY(-2px); }
+#dodaj-do-koszyka:active{ transform: translateY(0); }
+
+#ikonka-koszyka{
+  display:inline-block;
+  vertical-align:middle;
+  filter: invert(1) brightness(2) contrast(.8);
+}
+
+/* Responsive layout: side-by-side on larger screens */
+@media (min-width: 600px){
+  #karta_produktu{
+    display:flex;
+    max-width: 900px;
+    height: 420px;
+  }
+
+  #zdjecie-produktu{
+    width: 50%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  #text-area{
+    width: 50%;
+    padding: 36px;
+    justify-content: center;
+  }
+
+  #nazwa-produktu{ font-size: 28px; }
+  #cena-produktu{ font-size: 28px; }
+  #opis-produktu{ font-size: 15px; }
+}
+
+/* smaller tweaks for very large screens */
+@media (min-width:1100px){
+  #karta_produktu{ max-width: 980px; height: 480px; }
+  #text-area{ padding:48px; gap:20px;}
+}
